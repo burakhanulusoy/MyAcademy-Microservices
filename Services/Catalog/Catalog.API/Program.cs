@@ -1,7 +1,9 @@
 using Catalog.API.Repositories.CategoryRepositories;
 using Catalog.API.Repositories.ProductRepositories;
 using Catalog.API.Settings;
+using FluentValidation;
 using Microsoft.Extensions.Options;
+using System.Reflection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +23,8 @@ builder.Services.AddSingleton<IDatabaseSettings>(sp =>
     return sp.GetRequiredService<IOptions<DatabaseSettings>>().Value;
 });
 
+
+builder.Services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
 
 
